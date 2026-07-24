@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2019 Aaron Barany
+ * Copyright 2016-2026 Aaron Barany
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,9 +19,6 @@
 #include <MSL/Config.h>
 #include <MSL/Client/TypesC.h>
 #include <array>
-#include <limits>
-#include <stddef.h>
-#include <stdint.h>
 
 /**
  * @file
