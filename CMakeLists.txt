@@ -42,7 +42,8 @@ if (NOT MSL_BUILD_COMPILE AND NOT MSL_BUILD_CLIENT)
 endif()
 
 if (APPLE AND NOT IOS AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-	set(CMAKE_OSX_DEPLOYMENT_TARGET 10.15 CACHE STRING "Minimum macOS deployment version." FORCE)
+	# Default set based on minimum supported by latest version of Xcode.
+	set(CMAKE_OSX_DEPLOYMENT_TARGET 12.0 CACHE STRING "Minimum macOS deployment version." FORCE)
 endif()
 
 if (MSL_BUILD_TESTS)
