@@ -1,5 +1,5 @@
 /*
- * Copyright 2016-2025 Aaron Barany
+ * Copyright 2016-2026 Aaron Barany
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -252,7 +252,7 @@ TEST_F(SpirVProcessorTest, PrimitiveTypes)
 	EXPECT_EQ(Type::DMat4x3, processor.structs[0].members[37].type);
 	EXPECT_EQ(4*4*sizeof(double), processor.structs[0].members[37].size);
 
-	ASSERT_EQ(69U, processor.uniforms.size());
+	ASSERT_EQ(62U, processor.uniforms.size());
 	EXPECT_EQ("Uniforms", processor.uniforms[0].name);
 	EXPECT_EQ(UniformType::PushConstant, processor.uniforms[0].uniformType);
 	EXPECT_EQ(Type::Struct, processor.uniforms[0].type);
@@ -314,227 +314,199 @@ TEST_F(SpirVProcessorTest, PrimitiveTypes)
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[14].uniformType);
 	EXPECT_EQ(Type::SamplerBuffer, processor.uniforms[14].type);
 
-	EXPECT_EQ("Sampler2DRect", processor.uniforms[15].name);
+	EXPECT_EQ("ISampler1D", processor.uniforms[15].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[15].uniformType);
-	EXPECT_EQ(Type::Sampler2DRect, processor.uniforms[15].type);
+	EXPECT_EQ(Type::ISampler1D, processor.uniforms[15].type);
 
-	EXPECT_EQ("Sampler2DRectShadow", processor.uniforms[16].name);
+	EXPECT_EQ("ISampler2D", processor.uniforms[16].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[16].uniformType);
-	EXPECT_EQ(Type::Sampler2DRectShadow, processor.uniforms[16].type);
+	EXPECT_EQ(Type::ISampler2D, processor.uniforms[16].type);
 
-	EXPECT_EQ("ISampler1D", processor.uniforms[17].name);
+	EXPECT_EQ("ISampler3D", processor.uniforms[17].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[17].uniformType);
-	EXPECT_EQ(Type::ISampler1D, processor.uniforms[17].type);
+	EXPECT_EQ(Type::ISampler3D, processor.uniforms[17].type);
 
-	EXPECT_EQ("ISampler2D", processor.uniforms[18].name);
+	EXPECT_EQ("ISamplerCube", processor.uniforms[18].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[18].uniformType);
-	EXPECT_EQ(Type::ISampler2D, processor.uniforms[18].type);
+	EXPECT_EQ(Type::ISamplerCube, processor.uniforms[18].type);
 
-	EXPECT_EQ("ISampler3D", processor.uniforms[19].name);
+	EXPECT_EQ("ISampler1DArray", processor.uniforms[19].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[19].uniformType);
-	EXPECT_EQ(Type::ISampler3D, processor.uniforms[19].type);
+	EXPECT_EQ(Type::ISampler1DArray, processor.uniforms[19].type);
 
-	EXPECT_EQ("ISamplerCube", processor.uniforms[20].name);
+	EXPECT_EQ("ISampler2DArray", processor.uniforms[20].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[20].uniformType);
-	EXPECT_EQ(Type::ISamplerCube, processor.uniforms[20].type);
+	EXPECT_EQ(Type::ISampler2DArray, processor.uniforms[20].type);
 
-	EXPECT_EQ("ISampler1DArray", processor.uniforms[21].name);
+	EXPECT_EQ("ISampler2DMS", processor.uniforms[21].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[21].uniformType);
-	EXPECT_EQ(Type::ISampler1DArray, processor.uniforms[21].type);
+	EXPECT_EQ(Type::ISampler2DMS, processor.uniforms[21].type);
 
-	EXPECT_EQ("ISampler2DArray", processor.uniforms[22].name);
+	EXPECT_EQ("ISampler2DMSArray", processor.uniforms[22].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[22].uniformType);
-	EXPECT_EQ(Type::ISampler2DArray, processor.uniforms[22].type);
+	EXPECT_EQ(Type::ISampler2DMSArray, processor.uniforms[22].type);
 
-	EXPECT_EQ("ISampler2DMS", processor.uniforms[23].name);
+	EXPECT_EQ("USampler1D", processor.uniforms[23].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[23].uniformType);
-	EXPECT_EQ(Type::ISampler2DMS, processor.uniforms[23].type);
+	EXPECT_EQ(Type::USampler1D, processor.uniforms[23].type);
 
-	EXPECT_EQ("ISampler2DMSArray", processor.uniforms[24].name);
+	EXPECT_EQ("USampler2D", processor.uniforms[24].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[24].uniformType);
-	EXPECT_EQ(Type::ISampler2DMSArray, processor.uniforms[24].type);
+	EXPECT_EQ(Type::USampler2D, processor.uniforms[24].type);
 
-	EXPECT_EQ("ISampler2DRect", processor.uniforms[25].name);
+	EXPECT_EQ("USampler3D", processor.uniforms[25].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[25].uniformType);
-	EXPECT_EQ(Type::ISampler2DRect, processor.uniforms[25].type);
+	EXPECT_EQ(Type::USampler3D, processor.uniforms[25].type);
 
-	EXPECT_EQ("USampler1D", processor.uniforms[26].name);
+	EXPECT_EQ("USamplerCube", processor.uniforms[26].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[26].uniformType);
-	EXPECT_EQ(Type::USampler1D, processor.uniforms[26].type);
+	EXPECT_EQ(Type::USamplerCube, processor.uniforms[26].type);
 
-	EXPECT_EQ("USampler2D", processor.uniforms[27].name);
+	EXPECT_EQ("USampler1DArray", processor.uniforms[27].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[27].uniformType);
-	EXPECT_EQ(Type::USampler2D, processor.uniforms[27].type);
+	EXPECT_EQ(Type::USampler1DArray, processor.uniforms[27].type);
 
-	EXPECT_EQ("USampler3D", processor.uniforms[28].name);
+	EXPECT_EQ("USampler2DArray", processor.uniforms[28].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[28].uniformType);
-	EXPECT_EQ(Type::USampler3D, processor.uniforms[28].type);
+	EXPECT_EQ(Type::USampler2DArray, processor.uniforms[28].type);
 
-	EXPECT_EQ("USamplerCube", processor.uniforms[29].name);
+	EXPECT_EQ("USampler2DMS", processor.uniforms[29].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[29].uniformType);
-	EXPECT_EQ(Type::USamplerCube, processor.uniforms[29].type);
+	EXPECT_EQ(Type::USampler2DMS, processor.uniforms[29].type);
 
-	EXPECT_EQ("USampler1DArray", processor.uniforms[30].name);
+	EXPECT_EQ("USampler2DMSArray", processor.uniforms[30].name);
 	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[30].uniformType);
-	EXPECT_EQ(Type::USampler1DArray, processor.uniforms[30].type);
+	EXPECT_EQ(Type::USampler2DMSArray, processor.uniforms[30].type);
 
-	EXPECT_EQ("USampler2DArray", processor.uniforms[31].name);
-	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[31].uniformType);
-	EXPECT_EQ(Type::USampler2DArray, processor.uniforms[31].type);
+	EXPECT_EQ("Image1D", processor.uniforms[31].name);
+	EXPECT_EQ(UniformType::Image, processor.uniforms[31].uniformType);
+	EXPECT_EQ(Type::Image1D, processor.uniforms[31].type);
 
-	EXPECT_EQ("USampler2DMS", processor.uniforms[32].name);
-	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[32].uniformType);
-	EXPECT_EQ(Type::USampler2DMS, processor.uniforms[32].type);
+	EXPECT_EQ("Image2D", processor.uniforms[32].name);
+	EXPECT_EQ(UniformType::Image, processor.uniforms[32].uniformType);
+	EXPECT_EQ(Type::Image2D, processor.uniforms[32].type);
 
-	EXPECT_EQ("USampler2DMSArray", processor.uniforms[33].name);
-	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[33].uniformType);
-	EXPECT_EQ(Type::USampler2DMSArray, processor.uniforms[33].type);
+	EXPECT_EQ("Image3D", processor.uniforms[33].name);
+	EXPECT_EQ(UniformType::Image, processor.uniforms[33].uniformType);
+	EXPECT_EQ(Type::Image3D, processor.uniforms[33].type);
 
-	EXPECT_EQ("USampler2DRect", processor.uniforms[34].name);
-	EXPECT_EQ(UniformType::SampledImage, processor.uniforms[34].uniformType);
-	EXPECT_EQ(Type::USampler2DRect, processor.uniforms[34].type);
+	EXPECT_EQ("ImageCube", processor.uniforms[34].name);
+	EXPECT_EQ(UniformType::Image, processor.uniforms[34].uniformType);
+	EXPECT_EQ(Type::ImageCube, processor.uniforms[34].type);
 
-	EXPECT_EQ("Image1D", processor.uniforms[35].name);
+	EXPECT_EQ("Image1DArray", processor.uniforms[35].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[35].uniformType);
-	EXPECT_EQ(Type::Image1D, processor.uniforms[35].type);
+	EXPECT_EQ(Type::Image1DArray, processor.uniforms[35].type);
 
-	EXPECT_EQ("Image2D", processor.uniforms[36].name);
+	EXPECT_EQ("Image2DArray", processor.uniforms[36].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[36].uniformType);
-	EXPECT_EQ(Type::Image2D, processor.uniforms[36].type);
+	EXPECT_EQ(Type::Image2DArray, processor.uniforms[36].type);
 
-	EXPECT_EQ("Image3D", processor.uniforms[37].name);
+	EXPECT_EQ("Image2DMS", processor.uniforms[37].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[37].uniformType);
-	EXPECT_EQ(Type::Image3D, processor.uniforms[37].type);
+	EXPECT_EQ(Type::Image2DMS, processor.uniforms[37].type);
 
-	EXPECT_EQ("ImageCube", processor.uniforms[38].name);
+	EXPECT_EQ("Image2DMSArray", processor.uniforms[38].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[38].uniformType);
-	EXPECT_EQ(Type::ImageCube, processor.uniforms[38].type);
+	EXPECT_EQ(Type::Image2DMSArray, processor.uniforms[38].type);
 
-	EXPECT_EQ("Image1DArray", processor.uniforms[39].name);
+	EXPECT_EQ("ImageBuffer", processor.uniforms[39].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[39].uniformType);
-	EXPECT_EQ(Type::Image1DArray, processor.uniforms[39].type);
+	EXPECT_EQ(Type::ImageBuffer, processor.uniforms[39].type);
 
-	EXPECT_EQ("Image2DArray", processor.uniforms[40].name);
+	EXPECT_EQ("IImage1D", processor.uniforms[40].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[40].uniformType);
-	EXPECT_EQ(Type::Image2DArray, processor.uniforms[40].type);
+	EXPECT_EQ(Type::IImage1D, processor.uniforms[40].type);
 
-	EXPECT_EQ("Image2DMS", processor.uniforms[41].name);
+	EXPECT_EQ("IImage2D", processor.uniforms[41].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[41].uniformType);
-	EXPECT_EQ(Type::Image2DMS, processor.uniforms[41].type);
+	EXPECT_EQ(Type::IImage2D, processor.uniforms[41].type);
 
-	EXPECT_EQ("Image2DMSArray", processor.uniforms[42].name);
+	EXPECT_EQ("IImage3D", processor.uniforms[42].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[42].uniformType);
-	EXPECT_EQ(Type::Image2DMSArray, processor.uniforms[42].type);
+	EXPECT_EQ(Type::IImage3D, processor.uniforms[42].type);
 
-	EXPECT_EQ("ImageBuffer", processor.uniforms[43].name);
+	EXPECT_EQ("IImageCube", processor.uniforms[43].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[43].uniformType);
-	EXPECT_EQ(Type::ImageBuffer, processor.uniforms[43].type);
+	EXPECT_EQ(Type::IImageCube, processor.uniforms[43].type);
 
-	EXPECT_EQ("Image2DRect", processor.uniforms[44].name);
+	EXPECT_EQ("IImage1DArray", processor.uniforms[44].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[44].uniformType);
-	EXPECT_EQ(Type::Image2DRect, processor.uniforms[44].type);
+	EXPECT_EQ(Type::IImage1DArray, processor.uniforms[44].type);
 
-	EXPECT_EQ("IImage1D", processor.uniforms[45].name);
+	EXPECT_EQ("IImage2DArray", processor.uniforms[45].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[45].uniformType);
-	EXPECT_EQ(Type::IImage1D, processor.uniforms[45].type);
+	EXPECT_EQ(Type::IImage2DArray, processor.uniforms[45].type);
 
-	EXPECT_EQ("IImage2D", processor.uniforms[46].name);
+	EXPECT_EQ("IImage2DMS", processor.uniforms[46].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[46].uniformType);
-	EXPECT_EQ(Type::IImage2D, processor.uniforms[46].type);
+	EXPECT_EQ(Type::IImage2DMS, processor.uniforms[46].type);
 
-	EXPECT_EQ("IImage3D", processor.uniforms[47].name);
+	EXPECT_EQ("IImage2DMSArray", processor.uniforms[47].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[47].uniformType);
-	EXPECT_EQ(Type::IImage3D, processor.uniforms[47].type);
+	EXPECT_EQ(Type::IImage2DMSArray, processor.uniforms[47].type);
 
-	EXPECT_EQ("IImageCube", processor.uniforms[48].name);
+	EXPECT_EQ("UImage1D", processor.uniforms[48].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[48].uniformType);
-	EXPECT_EQ(Type::IImageCube, processor.uniforms[48].type);
+	EXPECT_EQ(Type::UImage1D, processor.uniforms[48].type);
 
-	EXPECT_EQ("IImage1DArray", processor.uniforms[49].name);
+	EXPECT_EQ("UImage2D", processor.uniforms[49].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[49].uniformType);
-	EXPECT_EQ(Type::IImage1DArray, processor.uniforms[49].type);
+	EXPECT_EQ(Type::UImage2D, processor.uniforms[49].type);
 
-	EXPECT_EQ("IImage2DArray", processor.uniforms[50].name);
+	EXPECT_EQ("UImage3D", processor.uniforms[50].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[50].uniformType);
-	EXPECT_EQ(Type::IImage2DArray, processor.uniforms[50].type);
+	EXPECT_EQ(Type::UImage3D, processor.uniforms[50].type);
 
-	EXPECT_EQ("IImage2DMS", processor.uniforms[51].name);
+	EXPECT_EQ("UImageCube", processor.uniforms[51].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[51].uniformType);
-	EXPECT_EQ(Type::IImage2DMS, processor.uniforms[51].type);
+	EXPECT_EQ(Type::UImageCube, processor.uniforms[51].type);
 
-	EXPECT_EQ("IImage2DMSArray", processor.uniforms[52].name);
+	EXPECT_EQ("UImage1DArray", processor.uniforms[52].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[52].uniformType);
-	EXPECT_EQ(Type::IImage2DMSArray, processor.uniforms[52].type);
+	EXPECT_EQ(Type::UImage1DArray, processor.uniforms[52].type);
 
-	EXPECT_EQ("IImage2DRect", processor.uniforms[53].name);
+	EXPECT_EQ("UImage2DArray", processor.uniforms[53].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[53].uniformType);
-	EXPECT_EQ(Type::IImage2DRect, processor.uniforms[53].type);
+	EXPECT_EQ(Type::UImage2DArray, processor.uniforms[53].type);
 
-	EXPECT_EQ("UImage1D", processor.uniforms[54].name);
+	EXPECT_EQ("UImage2DMS", processor.uniforms[54].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[54].uniformType);
-	EXPECT_EQ(Type::UImage1D, processor.uniforms[54].type);
+	EXPECT_EQ(Type::UImage2DMS, processor.uniforms[54].type);
 
-	EXPECT_EQ("UImage2D", processor.uniforms[55].name);
+	EXPECT_EQ("UImage2DMSArray", processor.uniforms[55].name);
 	EXPECT_EQ(UniformType::Image, processor.uniforms[55].uniformType);
-	EXPECT_EQ(Type::UImage2D, processor.uniforms[55].type);
+	EXPECT_EQ(Type::UImage2DMSArray, processor.uniforms[55].type);
 
-	EXPECT_EQ("UImage3D", processor.uniforms[56].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[56].uniformType);
-	EXPECT_EQ(Type::UImage3D, processor.uniforms[56].type);
+	EXPECT_EQ("SubpassInput", processor.uniforms[56].name);
+	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[56].uniformType);
+	EXPECT_EQ(Type::SubpassInput, processor.uniforms[56].type);
+	EXPECT_EQ(0U, processor.uniforms[56].inputAttachmentIndex);
 
-	EXPECT_EQ("UImageCube", processor.uniforms[57].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[57].uniformType);
-	EXPECT_EQ(Type::UImageCube, processor.uniforms[57].type);
+	EXPECT_EQ("SubpassInputMS", processor.uniforms[57].name);
+	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[57].uniformType);
+	EXPECT_EQ(Type::SubpassInputMS, processor.uniforms[57].type);
+	EXPECT_EQ(1U, processor.uniforms[57].inputAttachmentIndex);
 
-	EXPECT_EQ("UImage1DArray", processor.uniforms[58].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[58].uniformType);
-	EXPECT_EQ(Type::UImage1DArray, processor.uniforms[58].type);
+	EXPECT_EQ("ISubpassInput", processor.uniforms[58].name);
+	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[58].uniformType);
+	EXPECT_EQ(Type::ISubpassInput, processor.uniforms[58].type);
+	EXPECT_EQ(2U, processor.uniforms[58].inputAttachmentIndex);
 
-	EXPECT_EQ("UImage2DArray", processor.uniforms[59].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[59].uniformType);
-	EXPECT_EQ(Type::UImage2DArray, processor.uniforms[59].type);
+	EXPECT_EQ("ISubpassInputMS", processor.uniforms[59].name);
+	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[59].uniformType);
+	EXPECT_EQ(Type::ISubpassInputMS, processor.uniforms[59].type);
+	EXPECT_EQ(3U, processor.uniforms[59].inputAttachmentIndex);
 
-	EXPECT_EQ("UImage2DMS", processor.uniforms[60].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[60].uniformType);
-	EXPECT_EQ(Type::UImage2DMS, processor.uniforms[60].type);
+	EXPECT_EQ("USubpassInput", processor.uniforms[60].name);
+	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[60].uniformType);
+	EXPECT_EQ(Type::USubpassInput, processor.uniforms[60].type);
+	EXPECT_EQ(4U, processor.uniforms[60].inputAttachmentIndex);
 
-	EXPECT_EQ("UImage2DMSArray", processor.uniforms[61].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[61].uniformType);
-	EXPECT_EQ(Type::UImage2DMSArray, processor.uniforms[61].type);
-
-	EXPECT_EQ("UImage2DRect", processor.uniforms[62].name);
-	EXPECT_EQ(UniformType::Image, processor.uniforms[62].uniformType);
-	EXPECT_EQ(Type::UImage2DRect, processor.uniforms[62].type);
-
-	EXPECT_EQ("SubpassInput", processor.uniforms[63].name);
-	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[63].uniformType);
-	EXPECT_EQ(Type::SubpassInput, processor.uniforms[63].type);
-	EXPECT_EQ(0U, processor.uniforms[63].inputAttachmentIndex);
-
-	EXPECT_EQ("SubpassInputMS", processor.uniforms[64].name);
-	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[64].uniformType);
-	EXPECT_EQ(Type::SubpassInputMS, processor.uniforms[64].type);
-	EXPECT_EQ(1U, processor.uniforms[64].inputAttachmentIndex);
-
-	EXPECT_EQ("ISubpassInput", processor.uniforms[65].name);
-	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[65].uniformType);
-	EXPECT_EQ(Type::ISubpassInput, processor.uniforms[65].type);
-	EXPECT_EQ(2U, processor.uniforms[65].inputAttachmentIndex);
-
-	EXPECT_EQ("ISubpassInputMS", processor.uniforms[66].name);
-	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[66].uniformType);
-	EXPECT_EQ(Type::ISubpassInputMS, processor.uniforms[66].type);
-	EXPECT_EQ(3U, processor.uniforms[66].inputAttachmentIndex);
-
-	EXPECT_EQ("USubpassInput", processor.uniforms[67].name);
-	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[67].uniformType);
-	EXPECT_EQ(Type::USubpassInput, processor.uniforms[67].type);
-	EXPECT_EQ(4U, processor.uniforms[67].inputAttachmentIndex);
-
-	EXPECT_EQ("USubpassInputMS", processor.uniforms[68].name);
-	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[68].uniformType);
-	EXPECT_EQ(Type::USubpassInputMS, processor.uniforms[68].type);
-	EXPECT_EQ(5U, processor.uniforms[68].inputAttachmentIndex);
+	EXPECT_EQ("USubpassInputMS", processor.uniforms[61].name);
+	EXPECT_EQ(UniformType::SubpassInput, processor.uniforms[61].uniformType);
+	EXPECT_EQ(Type::USubpassInputMS, processor.uniforms[61].type);
+	EXPECT_EQ(5U, processor.uniforms[61].inputAttachmentIndex);
 }
 
 TEST_F(SpirVProcessorTest, StructArrayReflection10)

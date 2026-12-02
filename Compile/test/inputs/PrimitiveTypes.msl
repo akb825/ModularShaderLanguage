@@ -44,6 +44,7 @@ uniform dmat4x2 DMat4x2;
 uniform dmat4x3 DMat4x3;
 
 // Samplers
+// NOTE: Rect types are omitted due to support being removed from Vulkan.
 uniform sampler1D Sampler1D;
 uniform sampler2D Sampler2D;
 uniform sampler3D Sampler3D;
@@ -58,8 +59,6 @@ uniform sampler2DMS Sampler2DMS;
 uniform sampler2DMSArray Sampler2DMSArray;
 uniform samplerCubeShadow SamplerCubeShadow;
 uniform samplerBuffer SamplerBuffer;
-uniform sampler2DRect Sampler2DRect;
-uniform sampler2DRectShadow Sampler2DRectShadow;
 uniform isampler1D ISampler1D;
 uniform isampler2D ISampler2D;
 uniform isampler3D ISampler3D;
@@ -68,7 +67,6 @@ uniform isampler1DArray ISampler1DArray;
 uniform isampler2DArray ISampler2DArray;
 uniform isampler2DMS ISampler2DMS;
 uniform isampler2DMSArray ISampler2DMSArray;
-uniform isampler2DRect ISampler2DRect;
 uniform usampler1D USampler1D;
 uniform usampler2D USampler2D;
 uniform usampler3D USampler3D;
@@ -77,9 +75,9 @@ uniform usampler1DArray USampler1DArray;
 uniform usampler2DArray USampler2DArray;
 uniform usampler2DMS USampler2DMS;
 uniform usampler2DMSArray USampler2DMSArray;
-uniform usampler2DRect USampler2DRect;
 
 // Images
+// NOTE: Rect types are omitted due to support being removed from Vulkan.
 layout(rgba8) uniform image1D Image1D;
 layout(rgba8) uniform image2D Image2D;
 layout(rgba8) uniform image3D Image3D;
@@ -89,7 +87,6 @@ layout(rgba8) uniform image2DArray Image2DArray;
 layout(rgba8) uniform image2DMS Image2DMS;
 layout(rgba8) uniform image2DMSArray Image2DMSArray;
 layout(rgba8) uniform imageBuffer ImageBuffer;
-layout(rgba8) uniform image2DRect Image2DRect;
 layout(rgba8i) uniform iimage1D IImage1D;
 layout(rgba8i) uniform iimage2D IImage2D;
 layout(rgba8i) uniform iimage3D IImage3D;
@@ -98,7 +95,6 @@ layout(rgba8i) uniform iimage1DArray IImage1DArray;
 layout(rgba8i) uniform iimage2DArray IImage2DArray;
 layout(rgba8i) uniform iimage2DMS IImage2DMS;
 layout(rgba8i) uniform iimage2DMSArray IImage2DMSArray;
-layout(rgba8i) uniform iimage2DRect IImage2DRect;
 layout(rgba8ui) uniform uimage1D UImage1D;
 layout(rgba8ui) uniform uimage2D UImage2D;
 layout(rgba8ui) uniform uimage3D UImage3D;
@@ -107,7 +103,6 @@ layout(rgba8ui) uniform uimage1DArray UImage1DArray;
 layout(rgba8ui) uniform uimage2DArray UImage2DArray;
 layout(rgba8ui) uniform uimage2DMS UImage2DMS;
 layout(rgba8ui) uniform uimage2DMSArray UImage2DMSArray;
-layout(rgba8ui) uniform uimage2DRect UImage2DRect;
 
 // Subpass inputs.
 [[fragment]] layout(input_attachment_index = 0) uniform subpassInput SubpassInput;
