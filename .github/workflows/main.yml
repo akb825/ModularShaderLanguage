@@ -9,7 +9,7 @@ on:
 env:
   CTEST_OUTPUT_ON_FAILURE: '1'
   GTEST_OUTPUT: xml:${{ github.workspace }}/test-results/
-  boost_version: 1.92.0
+  boost_version: 1.93.0
   cmake_common_args: >-
     -DCMAKE_FIND_ROOT_PATH=${{ github.workspace }}/dependencies
     -DCMAKE_PREFIX_PATH=${{ github.workspace }}/dependencies
@@ -190,13 +190,20 @@ jobs:
     - name: Download boost
       uses: nick-fields/retry@v4
       with:
-        timeout_minutes: 30
+        timeout_minutes: 10
         max_attempts: 5
         command: |-
-          $underscoreVersion = "${{ env.boost_version }}".replace(".", "_")
-          $url = "https://psychz.dl.sourceforge.net/project/boost/boost-binaries/${{ env.boost_version }}/boost_$underscoreVersion-msvc-${{ env.msvc_version }}-${{ matrix.bits }}.exe"
-          (New-Object System.Net.WebClient).DownloadFile($url, "$env:TEMP\boost.exe")
-          Start-Process -Wait -FilePath "$env:TEMP\boost.exe" "/SILENT","/SP-","/SUPPRESSMSGBOXES","/DIR=D:\boost"
+          underscoreVersion=`echo ${{ env.boost_version }} | tr . _`
+          baseURL=https://archives.boost.io/release/${{ env.boost_version }}
+          curl -L $baseURL/binaries/boost_${underscoreVersion}-bin-msvc-${{ env.msvc_version }}-${{ matrix.bits }}.zip -o boost-bin.zip
+          7z x boost-bin.zip
+          curl -L $baseURL/source-nodocs/boost_${underscoreVersion}.7z -o boost-src.7z
+          7z x boost-src.7z
+          mkdir -p /d/boost/bin/msvc/
+          mv lib*-msvc* /d/boost/bin/msvc/
+          mkdir -p /d/boost/src
+          mv boost_${underscoreVersion} /d/boost/src
+        shell: bash
     - name: Checkout gtest
       run: |-
         git clone https://github.com/google/googletest.git googletest-code
@@ -220,7 +227,7 @@ jobs:
         mkdir build
         cd build
         cmake ${{ env.cmake_common_args }} ${{ matrix.cmake_args }} `
-          -DBoost_DIR=D:/boost/lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}/cmake/Boost-${{ env.boost_version }} -A ${{ matrix.arch }} `
+          -DBoost_DIR=D:/boost/bin/msvc/lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}/cmake/Boost-${{ env.boost_version }} -A ${{ matrix.arch }} `
           -T v${{ env.msvc_toolset }} ${{ github.workspace }}
       working-directory: "${{ github.workspace }}"
     - name: Build debug
@@ -230,7 +237,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 10
       run: |-
-        $env:Path += ";D:\\boost\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
+        $env:Path += ";D:\\boost\\bin\\msvc\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
         ctest -C Debug
       working-directory: "${{ github.workspace }}/build"
     - name: Publish test results
@@ -249,7 +256,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 10
       run: |-
-        $env:Path += ";D:\\boost\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
+        $env:Path += ";D:\\boost\\bin\\msvc\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
         ctest -C Release
       working-directory: "${{ github.workspace }}/build"
     - name: Publish test results
