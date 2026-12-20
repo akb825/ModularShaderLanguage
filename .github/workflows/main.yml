@@ -199,10 +199,8 @@ jobs:
           7z x boost-bin.zip
           curl -L $baseURL/source-nodocs/boost_${underscoreVersion}.7z -o boost-src.7z
           7z x boost-src.7z
-          mkdir -p /d/boost/bin/msvc/
-          mv lib*-msvc* /d/boost/bin/msvc/
-          mkdir -p /d/boost/src
-          mv boost_${underscoreVersion} /d/boost/src
+          mv boost_${underscoreVersion} /d/boost
+          mv lib*-msvc* /d/boost/
         shell: bash
     - name: Checkout gtest
       run: |-
@@ -227,7 +225,7 @@ jobs:
         mkdir build
         cd build
         cmake ${{ env.cmake_common_args }} ${{ matrix.cmake_args }} `
-          -DBoost_DIR=D:/boost/bin/msvc/lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}/cmake/Boost-${{ env.boost_version }} -A ${{ matrix.arch }} `
+          -DBoost_DIR=D:/boost/lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}/cmake/Boost-${{ env.boost_version }} -A ${{ matrix.arch }} `
           -T v${{ env.msvc_toolset }} ${{ github.workspace }}
       working-directory: "${{ github.workspace }}"
     - name: Build debug
@@ -237,7 +235,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 10
       run: |-
-        $env:Path += ";D:\\boost\\bin\\msvc\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
+        $env:Path += ";D:\\boost\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
         ctest -C Debug
       working-directory: "${{ github.workspace }}/build"
     - name: Publish test results
@@ -256,7 +254,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 10
       run: |-
-        $env:Path += ";D:\\boost\\bin\\msvc\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
+        $env:Path += ";D:\\boost\\lib${{ matrix.bits }}-msvc-${{ env.msvc_version }}"
         ctest -C Release
       working-directory: "${{ github.workspace }}/build"
     - name: Publish test results
